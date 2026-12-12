@@ -1,6 +1,6 @@
 [manifest]
 dump_lua = true
-priority = 1
+priority = -2
 version = "1.0"
 
 # Atom Map ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
