@@ -1,16 +1,16 @@
 themeable = {}
 
 function themeable.getChannel0()
-	if mods.themeable.config.DefaultColors then return end
-	return { r = mods.themeable.config.mainR,    g = mods.themeable.config.mainG,    b = mods.themeable.config.mainB    }
+	if mod.config.DefaultColors then return end
+	return mod.config.main
 end
 function themeable.getChannel1()
-	if mods.themeable.config.DefaultColors then return end
-	return { r = mods.themeable.config.outlineR, g = mods.themeable.config.outlineG, b = mods.themeable.config.outlineB }
+	if mod.config.DefaultColors then return end
+	return mod.config.outline
 end
 function themeable.getChannel2()
-	if mods.themeable.config.DefaultColors then return end
-	return { r = mods.themeable.config.bgVarR,   g = mods.themeable.config.bgVarG,   b = mods.themeable.config.bgVarB   }
+	if mod.config.DefaultColors then return end
+	return mod.config.bgVar
 end
 function themeable.getPalette(doChannel2, channel2, channel3, channel4, channel5, channel6, channel7)
 	themeable.pallete = {
@@ -39,3 +39,13 @@ function themeable.draw(func, showBadColors, shaderSupport, ...)
 end
 
 themeable.getPalette()
+
+if mod.config.mainR then
+	mod.config.main    = { r = mod.config.mainR,    g = mod.config.mainG,    b = mod.config.mainB    }
+	mod.config.outline = { r = mod.config.outlineR, g = mod.config.outlineG, b = mod.config.outlineB }
+	mod.config.bgVar   = { r = mod.config.bgVarR,   g = mod.config.bgVarG,   b = mod.config.bgVarB   }
+	mod.config.mainR,    mod.config.mainG,    mod.config.mainB = nil
+	mod.config.outlineR, mod.config.outlineG, mod.config.outlineB = nil
+	mod.config.bgVarR,   mod.config.bgVarG,   mod.config.bgVarB = nil
+	bbp.utils.saveConfig(mod.id)
+end

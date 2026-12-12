@@ -6,14 +6,20 @@
 	"description": "Customizable Theme for Beatblock",
 	"config": {
 		"DefaultColors": false,
-		"mainR": 25,
-		"mainG": 0,
-		"mainB": 30,
-		"outlineR": 150,
-		"outlineG": 50,
-		"outlineB": 175,
-		"bgVarR": 75,
-		"bgVarG": 25,
-		"bgVarB": 75
+		"main": {
+			"r": 25,
+			"g": 0,
+			"b": 30
+		},
+		"outline": {
+			"r": 150,
+			"g": 50,
+			"b": 175
+		},
+		"bgVar": {
+			"r": 75,
+			"g": 25,
+			"b": 75
+		}
 	}
 }
