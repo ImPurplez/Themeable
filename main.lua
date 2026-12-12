@@ -16,12 +16,12 @@ function themeable.getPalette(doChannel2, channel2, channel3, channel4, channel5
 	themeable.pallete = {
 		[0] = themeable.getChannel0() or { r = 255, g = 255, b = 255 },
 		[1] = themeable.getChannel1() or { r =   0, g =   0, b =   0 },
-		[2] = doChannel2 and themeable.getChannel2() or channel2 or { r = 205, g = 205, b = 205 },
-		[3] = channel3 or { r = 255, g = 255, b = 255},
-		[4] = channel4 or { r = 255, g = 255, b = 255},
-		[5] = channel5 or { r = 255, g = 255, b = 255},
-		[6] = channel6 or { r = 255, g = 255, b = 255},
-		[7] = channel7 or { r = 255, g = 255, b = 255},
+		[2] = doChannel2 and themeable.getChannel2() or channel2 or not doChannel2 and { r = 255, g =   0, b =   0 } or { r = 205, g = 205, b = 205 },
+		[3] = channel3 or { r =   0, g =   0, b = 255 },
+		[4] = channel4 or { r =   0, g = 255, b =   0 },
+		[5] = channel5 or { r = 255, g = 255, b =   0 },
+		[6] = channel6 or { r = 255, g =   0, b = 255 },
+		[7] = channel7 or { r =   0, g = 255, b = 255 },
 	}
 	return themeable.pallete
 end

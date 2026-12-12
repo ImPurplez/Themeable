@@ -1,0 +1,73 @@
+[manifest]
+dump_lua = true
+priority = 1
+version = "1.0"
+
+# Atom Map ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self.canv = love.graphics.newCanvas(project.res.x, project.res.y)'''
+payload = '''
+self.canv2 = love.graphics.newCanvas(project.res.x, project.res.y)
+self.eraCanv = love.graphics.newCanvas(project.res.x, project.res.y)'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''
+[0] = { r = 255, g = 255, b = 255 },
+[1] = { r = 0, g = 0, b = 0 },
+[2] = { r = 205, g = 205, b = 205 },'''
+payload = '''
+[0] = themeable.getChannel0() or { r = 255, g = 255, b = 255 },
+[1] = themeable.getChannel1() or { r =   0, g =   0, b =   0 },
+[2] = themeable.getChannel2() or { r = 205, g = 205, b = 205 },'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 2
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''-- ui time'''
+payload = '''
+love.graphics.setCanvas(self.canv2)
+love.graphics.clear()'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self:drawSideBar()'''
+payload = '''
+love.graphics.setCanvas(self.finalCanv)
+
+love.graphics.setColor(1, 1, 1, 1)
+themeable.draw(function()
+	love.graphics.draw(self.canv2)
+end, true, true)'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''
+love.graphics.setCanvas(self.finalCanv)
+love.graphics.draw(self.canv)'''
+payload = '''
+love.graphics.setCanvas(self.finalCanv)
+
+themeable.draw(function()
+	love.graphics.draw(self.canv)
+end, true, true)'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 1
