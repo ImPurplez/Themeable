@@ -7,6 +7,15 @@ version = "1.0"
 [[patches]]
 [patches.pattern]
 match_indent = true
+pattern = '''self.canv = love.graphics.newCanvas(project.res.x, project.res.y)'''
+payload = '''self.eraCanv = love.graphics.newCanvas(project.res.x, project.res.y)'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
 pattern = '''
 if self.activeQuark and self.activeQuark.erachimaera then
 	love.graphics.draw(self.bgCanv)

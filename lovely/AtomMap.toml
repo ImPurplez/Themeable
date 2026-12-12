@@ -8,9 +8,7 @@ version = "1.0"
 [patches.pattern]
 match_indent = true
 pattern = '''self.canv = love.graphics.newCanvas(project.res.x, project.res.y)'''
-payload = '''
-self.canv2 = love.graphics.newCanvas(project.res.x, project.res.y)
-self.eraCanv = love.graphics.newCanvas(project.res.x, project.res.y)'''
+payload = '''self.canv2 = love.graphics.newCanvas(project.res.x, project.res.y)'''
 position = "after"
 target = "states/AtomMap.lua"
 times = 1
