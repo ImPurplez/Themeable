@@ -1,93 +1,263 @@
 [manifest]
-version = "1.4"
 dump_lua = true
 priority = 1
+version = "1.4"
 
+# Menu
 [[patches]]
 [patches.pattern]
-target = "states/SongSelect.lua"
+match_indent = true
+pattern = '''shuv.pal[2] = {r= 205, g=205, b=205}'''
+payload = '''
+shuv.pal[0] = themeable.getChannel0() or { r = 255, g = 255, b = 255 }
+shuv.pal[1] = themeable.getChannel1() or { r =   0, g =   0, b =   0 }
+shuv.pal[2] = themeable.getChannel2() or { r = 205, g = 205, b = 205 }
+'''
+position = "at"
+target = "states/Menu.lua"
+
+# Song Select
+[[patches]]
+[patches.pattern]
+match_indent = true
 pattern = '''love.graphics.clear(1,1,1,1)'''
+payload = '''love.graphics.clear(1, 1, 1, 0)'''
 position = "at"
-payload = '''love.graphics.clear(1,1,1,0)'''
-match_indent = true
+target = "states/SongSelect.lua"
+times = 1
 
 [[patches]]
 [patches.pattern]
-target = "states/SongSelect.lua"
+match_indent = true
 pattern = '''love.graphics.setStencilTest('equal', 0)'''
+payload = '''
+color()
+love.graphics.rectangle("fill", 0, 0, 600, 360)'''
 position = "after"
-payload = '''color() love.graphics.rectangle("fill", 0, 0, 600, 360)'''
-match_indent = true
+target = "states/SongSelect.lua"
+times = 1
 
 [[patches]]
 [patches.pattern]
-target = "states/SongSelect.lua"
+match_indent = true
 pattern = '''love.graphics.setStencilTest('equal', 1)'''
+payload = '''
+color()
+love.graphics.rectangle("fill", 0, 0, 600, 360)'''
 position = "after"
-payload = '''color() love.graphics.rectangle("fill", 0, 0, 600, 360)'''
-match_indent = true
+target = "states/SongSelect.lua"
+times = 1
 
 [[patches]]
 [patches.pattern]
-target = "states/SongSelect.lua"
-pattern = '''love.graphics.draw(cs.bgCanv)'''
-position = "at"
-payload = ''''''
 match_indent = false
+pattern = '''love.graphics.draw(cs.bgCanv)'''
+payload = ''''''
+position = "at"
+target = "states/SongSelect.lua"
+times = 2
 
 [[patches]]
 [patches.pattern]
-target = "states/SongSelect.lua"
+match_indent = true
 pattern = '''love.graphics.draw(self.canv)'''
-position = "at"
 payload = '''
 love.graphics.draw(cs.bgCanv)
-shuv.drawWithPalette(function()
+local currentItem = self.menuItems[self.selection]
+themeable.draw(function()
 	love.graphics.draw(self.canv)
-end, {
-	[0] = mods["themeable"].config.DefaultColors and { r = 255, g = 255, b = 255 } or { r = mods["themeable"].config.mainR, g = mods["themeable"].config.mainG, b = mods["themeable"].config.mainB },
-	[1] = mods["themeable"].config.DefaultColors and { r = 0, g = 0, b = 0 } or { r = mods["themeable"].config.outlineR, g = mods["themeable"].config.outlineG, b = mods["themeable"].config.outlineB },
-	[2] = self.menuItems[self.selection].bgRed or {r=255,g=255,b=255},
-	[3] = self.menuItems[self.selection].bgBlue or {r=255,g=255,b=255},
-	[4] = self.menuItems[self.selection].bgGreen or {r=255,g=255,b=255},
-	[5] = self.menuItems[self.selection].bgYellow or {r=255,g=255,b=255},
-	[6] = self.menuItems[self.selection].bgMagenta or {r=255,g=255,b=255},
-	[7] = self.menuItems[self.selection].bgCyan or {r=255,g=255,b=255},
-}, true)
-'''
-match_indent = true
+end, true, true, false, currentItem.bgRed, currentItem.bgBlue, currentItem.bgGreen, currentItem.bgYellow, currentItem.bgMagenta, currentItem.bgCyan)'''
+position = "at"
+target = "states/SongSelect.lua"
+times = 2
 
+# Atom Map
 [[patches]]
 [patches.pattern]
+match_indent = true
+pattern = '''self.canv = love.graphics.newCanvas(project.res.x, project.res.y)'''
+payload = '''
+self.canv2 = love.graphics.newCanvas(project.res.x, project.res.y)
+self.eraCanv = love.graphics.newCanvas(project.res.x, project.res.y)'''
+position = "after"
 target = "states/AtomMap.lua"
-pattern = '''shuv.pal[2] = { r = 205, g = 205, b = 205 }'''
-position = "after"
-payload = '''
-if mods["themeable"].config.DefaultColors then
-    shuv.pal[0] = {r = 255, g = 255, b = 255}
-    shuv.pal[1] = {r = 0, g = 0, b = 0}
-else
-    shuv.pal[0] = { r = mods["themeable"].config.mainR, g = mods["themeable"].config.mainG, b = mods["themeable"].config.mainB}
-    shuv.pal[1] = { r = mods["themeable"].config.outlineR, g = mods["themeable"].config.outlineG, b = mods["themeable"].config.outlineB}
-    shuv.pal[2] = { r = mods["themeable"].config.bgVarR, g = mods["themeable"].config.bgVarG, b = mods["themeable"].config.bgVarB}
-end
-'''
-match_indent = true
+times = 1
 
 [[patches]]
 [patches.pattern]
-target = "states/Menu.lua"
-pattern = '''shuv.pal[2] = {r= 205, g=205, b=205}'''
-position = "after"
-payload = '''
-if mods["themeable"].config.DefaultColors then
-    shuv.pal[0] = {r= 255, g=255, b=255}
-    shuv.pal[1] = {r= 0, g=0, b=0}
-    shuv.pal[2] = {r= 205, g=205, b=205}
-else
-    shuv.pal[0] = {r= mods["themeable"].config.mainR, g=mods["themeable"].config.mainG, b=mods["themeable"].config.mainB}
-    shuv.pal[1] = {r= mods["themeable"].config.outlineR, g=mods["themeable"].config.outlineG, b=mods["themeable"].config.outlineB}
-    shuv.pal[2] = {r= mods["themeable"].config.bgVarR, g=mods["themeable"].config.bgVarG, b=mods["themeable"].config.bgVarB}
-end
-'''
 match_indent = true
+pattern = '''
+[0] = { r = 255, g = 255, b = 255 },
+[1] = { r = 0, g = 0, b = 0 },
+[2] = { r = 205, g = 205, b = 205 },'''
+payload = '''
+[0] = themeable.getChannel0() or { r = 255, g = 255, b = 255 },
+[1] = themeable.getChannel1() or { r =   0, g =   0, b =   0 },
+[2] = themeable.getChannel2() or { r = 205, g = 205, b = 205 },'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 2
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''-- ui time'''
+payload = '''
+love.graphics.setCanvas(self.canv2)
+love.graphics.clear()'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self:drawSideBar()'''
+payload = '''
+love.graphics.setCanvas(self.finalCanv)
+
+love.graphics.setColor(1, 1, 1, 1)
+themeable.draw(function()
+	love.graphics.draw(self.canv2)
+end, true, true)'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''
+love.graphics.setCanvas(self.finalCanv)
+love.graphics.draw(self.canv)'''
+payload = '''
+love.graphics.setCanvas(self.finalCanv)
+
+themeable.draw(function()
+	love.graphics.draw(self.canv)
+end, true, true)'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 1
+
+# Atom Map Era Compat
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''
+if self.activeQuark and self.activeQuark.erachimaera then
+	love.graphics.draw(self.bgCanv)
+else
+	shuv.drawWithPalette(function()
+		love.graphics.draw(self.bgCanv)
+	end, {
+		[0] = themeable.getChannel0() or { r = 255, g = 255, b = 255 },
+		[1] = themeable.getChannel1() or { r =   0, g =   0, b =   0 },
+		[2] = themeable.getChannel2() or { r = 205, g = 205, b = 205 },
+		[3] = { r = 255, g = 52, b = 50 },
+		[4] = { r = 224, g = 227, b = 0 },
+		[5] = { r = 44, g = 255, b = 57 },
+		[6] = { r = 0, g = 222, b = 229 },
+		[7] = { r = 63, g = 38, b = 255 },
+	})
+end'''
+payload = '''love.graphics.draw(self.bgCanv)'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 2
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self.deselecting = *'''
+payload = '''self.deselectingEra = self.deselecting and self.activeQuark and self.activeQuark.erachimaera'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 2
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self.activeQuark = quark'''
+payload = '''self.swappingFromEra = self.activeQuark and self.activeQuark.erachimaera'''
+position = "before"
+target = "states/AtomMap.lua"
+times = 2
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self.selectingNewLevel = false'''
+payload = '''self.swappingFromEra = false'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 2
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''
+self.bgCanv:renderTo(function()
+	if self.activeQuark and self.activeQuark.erachimaera then
+		if not self.postSelectEra then'''
+payload = '''
+if self.activeQuark and self.activeQuark.erachimaera then
+	self.eraCanv:renderTo(function()
+		if not self.postSelectEra then
+			love.graphics.clear()'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = false
+pattern = '''
+	else
+		self.postSelectEra = false
+		love.graphics.clear(1, 1, 1, 1)
+		self.bg:draw()
+	end
+end)
+
+love.graphics.draw(self.bgCanv)'''
+payload = '''
+		end)
+	end
+
+	love.graphics.setCanvas(self.canv2)
+	love.graphics.clear(1, 1, 1, 1)
+
+	self.bg:draw()
+
+	love.graphics.setCanvas(self.bgCanv)
+	love.graphics.clear()
+
+	themeable.draw(function()
+		love.graphics.draw(self.canv2)
+	end, true, true, true, { r = 205, g = 205, b = 205 }, { r = 255, g = 52, b = 50 }, { r = 224, g = 227, b = 0 }, { r = 44, g = 255, b = 57 }, { r = 0, g = 222, b = 229 }, { r = 63, g = 38, b = 255 })
+
+	love.graphics.setCanvas(self.finalCanv)
+
+	love.graphics.draw(self.bgCanv)
+	if self.deselectingEra or self.swappingFromEra then -- deselecting/swapping from era
+		love.graphics.draw(self.eraCanv)
+	end
+'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''
+love.graphics.setStencilTest("equal", 1)
+love.graphics.draw(self.bgCanv)'''
+payload = '''
+if not self.deselecting and self.activeQuark and self.activeQuark.erachimaera then -- selecting/swapping to/hovering era
+	love.graphics.draw(self.eraCanv)
+end'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 1
