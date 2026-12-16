@@ -1,0 +1,17 @@
+[manifest]
+dump_lua = true
+priority = 1
+version = "1.4"
+
+# Menu ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''shuv.pal[2] = {r= 205, g=205, b=205}'''
+payload = '''
+shuv.pal[0] = themeable.getChannel0() or { r = 255, g = 255, b = 255 }
+shuv.pal[1] = themeable.getChannel1() or { r =   0, g =   0, b =   0 }
+shuv.pal[2] = themeable.getChannel2() or { r = 205, g = 205, b = 205 }
+'''
+position = "at"
+target = "states/Menu.lua"
