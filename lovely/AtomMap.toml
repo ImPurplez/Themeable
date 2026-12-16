@@ -95,7 +95,7 @@ times = 1
 [[patches]]
 [patches.pattern]
 match_indent = true
-pattern = '''local c = self.currentRoot.antimatter and 0 or 1'''
+pattern = '''local c = self.currentRoot.antimatter and 1 or 0'''
 payload = '''local c = themeable.doInvert() and self.currentRoot.antimatter and 1 or 0'''
 position = "at"
 target = "states/AtomMap.lua"
