@@ -55,6 +55,7 @@ imguiHelpers.inputColor = function(label, current, default, tooltip, flags)
 end
 
 mod.config.DefaultColors = imguiHelpers.inputBool("Disable Themeable", mod.config.DefaultColors, false)
+mod.config.invertAtomMap = imguiHelpers.inputBool("Invert Atom Map", mod.config.invertAtomMap, false)
 mod.config.main    = imguiHelpers.inputColor("White Color", mod.config.main,    { r = 255, g = 255, b = 255 })
 mod.config.outline = imguiHelpers.inputColor("Black Color", mod.config.outline, { r =   0, g =   0, b =   0 })
 mod.config.bgVar   = imguiHelpers.inputColor("Grey Color",  mod.config.bgVar,   { r = 205, g = 205, b = 205 })

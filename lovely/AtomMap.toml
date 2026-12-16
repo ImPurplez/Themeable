@@ -7,8 +7,8 @@ version = "1.0"
 [[patches]]
 [patches.pattern]
 match_indent = true
-pattern = '''self.canv = love.graphics.newCanvas(project.res.x, project.res.y)'''
-payload = '''self.canv2 = love.graphics.newCanvas(project.res.x, project.res.y)'''
+pattern = '''self.canv2 = love.graphics.newCanvas(project.res.x, project.res.y)'''
+payload = '''self.canv3 = love.graphics.newCanvas(project.res.x, project.res.y)'''
 position = "after"
 target = "states/AtomMap.lua"
 times = 1
@@ -16,24 +16,9 @@ times = 1
 [[patches]]
 [patches.pattern]
 match_indent = true
-pattern = '''
-[0] = { r = 255, g = 255, b = 255 },
-[1] = { r = 0, g = 0, b = 0 },
-[2] = { r = 205, g = 205, b = 205 },'''
-payload = '''
-[0] = themeable.getChannel0() or { r = 255, g = 255, b = 255 },
-[1] = themeable.getChannel1() or { r =   0, g =   0, b =   0 },
-[2] = themeable.getChannel2() or { r = 205, g = 205, b = 205 },'''
-position = "at"
-target = "states/AtomMap.lua"
-times = 2
-
-[[patches]]
-[patches.pattern]
-match_indent = true
 pattern = '''-- ui time'''
 payload = '''
-love.graphics.setCanvas(self.canv2)
+love.graphics.setCanvas(self.canv3)
 love.graphics.clear()'''
 position = "after"
 target = "states/AtomMap.lua"
@@ -44,11 +29,12 @@ times = 1
 match_indent = true
 pattern = '''self:drawSideBar()'''
 payload = '''
+
 love.graphics.setCanvas(self.finalCanv)
 
-love.graphics.setColor(1, 1, 1, 1)
+color()
 themeable.draw(function()
-	love.graphics.draw(self.canv2)
+	love.graphics.draw(self.canv3)
 end, true, true)'''
 position = "after"
 target = "states/AtomMap.lua"
@@ -59,13 +45,58 @@ times = 1
 match_indent = true
 pattern = '''
 love.graphics.setCanvas(self.finalCanv)
-love.graphics.draw(self.canv)'''
-payload = '''
-love.graphics.setCanvas(self.finalCanv)
 
-themeable.draw(function()
-	love.graphics.draw(self.canv)
-end, true, true)'''
+love.graphics.setShader(shaders.partialInvert)
+shaders.partialInvert:send("percent", self.antimatterProgress)
+love.graphics.draw(self.canv2)
+love.graphics.setShader()'''
+payload = '''
+self.finalCanv:renderTo(function()
+	if themeable.doInvert() then
+		love.graphics.setShader(shaders.partialInvert)
+		shaders.partialInvert:send("percent", self.antimatterProgress)
+	end
+	themeable.draw(function()
+		love.graphics.draw(self.canv2)
+	end, false, false)
+	love.graphics.setShader()
+end)'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''layershade = (self.antimatterProgress) * (1 - layershade) + (1 - self.antimatterProgress) * layershade'''
+payload = '''layershade = themeable.doInvert() and (self.antimatterProgress) * (1 - layershade) + (1 - self.antimatterProgress) * layershade or layershade'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''local col = self.antimatterProgress'''
+payload = '''local col = themeable.doInvert() and self.antimatterProgress or 0'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 2
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''local c = self.currentRoot.antimatter and 0 or 1'''
+payload = '''local c = themeable.doInvert() and self.currentRoot.antimatter and 0 or 1'''
+position = "at"
+target = "states/AtomMap.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''local c = self.currentRoot.antimatter and 0 or 1'''
+payload = '''local c = themeable.doInvert() and self.currentRoot.antimatter and 1 or 0'''
 position = "at"
 target = "states/AtomMap.lua"
 times = 1

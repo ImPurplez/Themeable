@@ -1,11 +1,12 @@
 {
 	"id": "themeable",
 	"name": "Purpz's Themeable",
-	"version": "1.4.0",
+	"version": "1.5.0",
 	"author": "_IPz w/ Pentatrate",
 	"description": "Customizable Theme for Beatblock",
 	"config": {
 		"DefaultColors": false,
+		"invertAtomMap": false,
 		"main": {
 			"r": 25,
 			"g": 0,

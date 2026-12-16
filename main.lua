@@ -1,16 +1,23 @@
-themeable = {}
+_G.themeable = { colors = {} }
 
+
+function themeable.doInvert()
+	return mod.config.invertAtomMap
+end
 function themeable.getChannel0()
 	if mod.config.DefaultColors then return end
-	return mod.config.main
+	themeable.colors.main = themeable.colors.main or { r = mod.config.main.r * 255, g = mod.config.main.g * 255, b = mod.config.main.b * 255 }
+	return themeable.colors.main
 end
 function themeable.getChannel1()
 	if mod.config.DefaultColors then return end
-	return mod.config.outline
+	themeable.colors.outline = themeable.colors.outline or { r = mod.config.outline.r * 255, g = mod.config.outline.g * 255, b = mod.config.outline.b * 255 }
+	return themeable.colors.outline
 end
 function themeable.getChannel2()
 	if mod.config.DefaultColors then return end
-	return mod.config.bgVar
+	themeable.colors.bgVar = themeable.colors.bgVar or { r = mod.config.bgVar.r * 255, g = mod.config.bgVar.g * 255, b = mod.config.bgVar.b * 255 }
+	return themeable.colors.bgVar
 end
 function themeable.getPalette(doChannel2, channel2, channel3, channel4, channel5, channel6, channel7)
 	themeable.pallete = {

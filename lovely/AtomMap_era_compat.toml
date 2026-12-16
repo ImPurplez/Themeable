@@ -7,7 +7,7 @@ version = "1.0"
 [[patches]]
 [patches.pattern]
 match_indent = true
-pattern = '''self.canv = love.graphics.newCanvas(project.res.x, project.res.y)'''
+pattern = '''self.canv3 = love.graphics.newCanvas(project.res.x, project.res.y)'''
 payload = '''self.eraCanv = love.graphics.newCanvas(project.res.x, project.res.y)'''
 position = "after"
 target = "states/AtomMap.lua"
@@ -17,15 +17,15 @@ times = 1
 [patches.pattern]
 match_indent = true
 pattern = '''
-if self.activeQuark and self.activeQuark.erachimaera then
+if (self.activeQuark and self.activeQuark.erachimaera) then
 	love.graphics.draw(self.bgCanv)
 else
 	shuv.drawWithPalette(function()
 		love.graphics.draw(self.bgCanv)
 	end, {
-		[0] = themeable.getChannel0() or { r = 255, g = 255, b = 255 },
-		[1] = themeable.getChannel1() or { r =   0, g =   0, b =   0 },
-		[2] = themeable.getChannel2() or { r = 205, g = 205, b = 205 },
+		[0] = { r = 255, g = 255, b = 255 },
+		[1] = { r = 0, g = 0, b = 0 },
+		[2] = { r = 205, g = 205, b = 205 },
 		[3] = { r = 255, g = 52, b = 50 },
 		[4] = { r = 224, g = 227, b = 0 },
 		[5] = { r = 44, g = 255, b = 57 },
@@ -35,33 +35,6 @@ else
 end'''
 payload = '''love.graphics.draw(self.bgCanv)'''
 position = "at"
-target = "states/AtomMap.lua"
-times = 2
-
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''self.deselecting = *'''
-payload = '''self.deselectingEra = self.deselecting and self.activeQuark and self.activeQuark.erachimaera'''
-position = "after"
-target = "states/AtomMap.lua"
-times = 2
-
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''self.activeQuark = quark'''
-payload = '''self.swappingFromEra = self.activeQuark and self.activeQuark.erachimaera'''
-position = "before"
-target = "states/AtomMap.lua"
-times = 2
-
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''self.selectingNewLevel = false'''
-payload = '''self.swappingFromEra = false'''
-position = "after"
 target = "states/AtomMap.lua"
 times = 2
 
@@ -88,7 +61,10 @@ pattern = '''
 	else
 		self.postSelectEra = false
 		love.graphics.clear(1, 1, 1, 1)
+
 		self.bg:draw()
+
+
 	end
 end)
 
@@ -97,24 +73,24 @@ payload = '''
 		end)
 	end
 
-	love.graphics.setCanvas(self.canv2)
-	love.graphics.clear(1, 1, 1, 1)
+	self.canv3:renderTo(function()
+		love.graphics.clear(1, 1, 1, 1)
+		self.bg:draw()
+	end)
 
-	self.bg:draw()
+	self.bgCanv:renderTo(function()
+		love.graphics.clear()
+		themeable.draw(function()
+			love.graphics.draw(self.canv3)
+		end, true, true, true, { r = 205, g = 205, b = 205 }, { r = 255, g = 52, b = 50 }, { r = 224, g = 227, b = 0 }, { r = 44, g = 255, b = 57 }, { r = 0, g = 222, b = 229 }, { r = 63, g = 38, b = 255 })
+	end)
 
-	love.graphics.setCanvas(self.bgCanv)
-	love.graphics.clear()
-
-	themeable.draw(function()
-		love.graphics.draw(self.canv2)
-	end, true, true, true, { r = 205, g = 205, b = 205 }, { r = 255, g = 52, b = 50 }, { r = 224, g = 227, b = 0 }, { r = 44, g = 255, b = 57 }, { r = 0, g = 222, b = 229 }, { r = 63, g = 38, b = 255 })
-
-	love.graphics.setCanvas(self.finalCanv)
-
-	love.graphics.draw(self.bgCanv)
-	if self.deselectingEra or self.swappingFromEra then -- deselecting/swapping from era
-		love.graphics.draw(self.eraCanv)
-	end
+	self.finalCanv:renderTo(function()
+		love.graphics.draw(self.bgCanv)
+		if self.deselectingEra or self.swappingFromEra then -- deselecting/swapping from era
+			love.graphics.draw(self.eraCanv)
+		end
+	end)
 '''
 position = "at"
 target = "states/AtomMap.lua"
@@ -127,9 +103,39 @@ pattern = '''
 love.graphics.setStencilTest("equal", 1)
 love.graphics.draw(self.bgCanv)'''
 payload = '''
-if not self.deselecting and self.activeQuark and self.activeQuark.erachimaera then -- selecting/swapping to/hovering era
+
+-- selecting/swapping to/hovering era
+if not self.deselecting and self.activeQuark and self.activeQuark.erachimaera then
 	love.graphics.draw(self.eraCanv)
 end'''
 position = "after"
 target = "states/AtomMap.lua"
 times = 1
+
+# Is Selecting ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self.deselecting = *'''
+payload = '''self.deselectingEra = self.deselecting and self.activeQuark and self.activeQuark.erachimaera'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 2
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self.activeQuark = quark'''
+payload = '''self.swappingFromEra = self.activeQuark and self.activeQuark.erachimaera'''
+position = "before"
+target = "states/AtomMap.lua"
+times = 3
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self.selectingNewLevel = false'''
+payload = '''self.swappingFromEra = false'''
+position = "after"
+target = "states/AtomMap.lua"
+times = 3
