@@ -81,7 +81,6 @@ pattern = '''local col = self.antimatterProgress'''
 payload = '''local col = themeable.doInvert() and self.antimatterProgress or 0'''
 position = "at"
 target = "states/AtomMap.lua"
-times = 2
 
 [[patches]]
 [patches.pattern]
