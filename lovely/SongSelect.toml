@@ -1,0 +1,59 @@
+[manifest]
+dump_lua = true
+priority = 1
+version = "1.4"
+
+# Song Select ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''love.graphics.clear(1,1,1,1)'''
+payload = '''love.graphics.clear(1, 1, 1, 0)'''
+position = "at"
+target = "states/SongSelect.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''love.graphics.setStencilTest('equal', 0)'''
+payload = '''
+color()
+love.graphics.rectangle("fill", 0, 0, 600, 360)'''
+position = "after"
+target = "states/SongSelect.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''love.graphics.setStencilTest('equal', 1)'''
+payload = '''
+color()
+love.graphics.rectangle("fill", 0, 0, 600, 360)'''
+position = "after"
+target = "states/SongSelect.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = false
+pattern = '''love.graphics.draw(cs.bgCanv)'''
+payload = ''''''
+position = "at"
+target = "states/SongSelect.lua"
+times = 2
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''love.graphics.draw(self.canv)'''
+payload = '''
+love.graphics.draw(cs.bgCanv)
+local currentItem = self.menuItems[self.selection]
+themeable.draw(function()
+	love.graphics.draw(self.canv)
+end, true, true, false, currentItem.bgRed, currentItem.bgBlue, currentItem.bgGreen, currentItem.bgYellow, currentItem.bgMagenta, currentItem.bgCyan)'''
+position = "at"
+target = "states/SongSelect.lua"
+times = 2
